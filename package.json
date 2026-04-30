@@ -1,0 +1,15 @@
+{
+  "name": "workshop-security-devops",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal localhost Hello World server for Node.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "lint": "node --check src/server.js && node --check tests/server.test.js && node --check scripts/build-summary.js",
+    "test": "node --test",
+    "build": "node scripts/build-summary.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
