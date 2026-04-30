@@ -5,7 +5,7 @@
   "description": "Minimal localhost Hello World server for Node.js",
   "scripts": {
     "start": "node src/server.js",
-    "lint": "node --check src/server.js && node --check tests/server.test.js && node --check scripts/build-summary.js",
+    "lint": "node --check src/server.js && node --check public/app.js && node --check tests/server.test.js && node --check scripts/build-summary.js",
     "test": "node --test",
     "build": "node scripts/build-summary.js"
   },

@@ -1,10 +1,34 @@
+const fs = require('node:fs');
 const http = require('node:http');
+const path = require('node:path');
 
-function requestListener(_request, response) {
-  response.writeHead(200, {
+const homePage = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+const counterScript = fs.readFileSync(path.join(__dirname, '..', 'public', 'app.js'), 'utf8');
+
+function requestListener(request, response) {
+  const method = request.method || 'GET';
+  const url = request.url || '/';
+
+  if (method === 'GET' && url === '/') {
+    response.writeHead(200, {
+      'Content-Type': 'text/html; charset=utf-8'
+    });
+    response.end(homePage);
+    return;
+  }
+
+  if (method === 'GET' && url === '/app.js') {
+    response.writeHead(200, {
+      'Content-Type': 'application/javascript; charset=utf-8'
+    });
+    response.end(counterScript);
+    return;
+  }
+
+  response.writeHead(404, {
     'Content-Type': 'text/plain; charset=utf-8'
   });
-  response.end('Hello World');
+  response.end('Not Found');
 }
 
 function createServer() {
@@ -26,7 +50,7 @@ if (require.main === module) {
     const address = server.address();
     const actualPort = typeof address === 'object' && address ? address.port : Number(process.env.PORT) || 3000;
 
-    console.log(`Hello World server is running at http://localhost:${actualPort}`);
+    console.log(`Home page is running at http://localhost:${actualPort}`);
   });
 }
 
